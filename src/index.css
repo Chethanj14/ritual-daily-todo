@@ -1,13 +1,158 @@
+/* ===============================
+   GLOBAL RESET
+================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+  padding: 0;
+}
+
+/* ===============================
+   BASE BODY
+================================ */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Roboto", "Oxygen", "Ubuntu", "Cantarell",
+    "Fira Sans", "Droid Sans", "Helvetica Neue",
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background-color: #ffffff;
+  color: #111827;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+/* ===============================
+   GLOBAL INPUT FIX (CRITICAL)
+================================ */
+input,
+textarea {
+  background-color: #ffffff !important;
+  color: #111827 !important;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #6b7280;
+}
+
+/* Checkbox */
+input[type="checkbox"] {
+  accent-color: #4f46e5;
+  cursor: pointer;
+}
+
+/* ===============================
+   🔥 TASK CARD – DARK MODE SAFE
+================================ */
+
+/* Task container */
+.task-card {
+  background-color: #ffffff !important;
+  border-radius: 14px;
+  padding: 14px;
+}
+
+/* Task text */
+.task-text {
+  color: #111827 !important;
+  font-weight: 500;
+}
+
+/* Completed task */
+.task-text.completed {
+  text-decoration: line-through;
+  color: #9ca3af !important;
+}
+
+/* ===============================
+   DARK MODE (SAFE)
+================================ */
+body.dark,
+.dark {
+  background: linear-gradient(180deg, #020617, #020617);
+  color: #f9fafb;
+}
+
+/* Inputs stay readable */
+body.dark input,
+body.dark textarea,
+.dark input,
+.dark textarea {
+  background-color: #ffffff !important;
+  color: #111827 !important;
+  border: 1px solid #d1d5db;
+}
+
+/* ===============================
+   BUTTON BASE
+================================ */
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ===============================
+   THEME CLASSES (Future Use)
+================================ */
+
+/* Adult */
+.theme-adult {
+  background: #f4f6fa;
+  color: #222;
+  font-size: 16px;
+}
+
+/* Kid */
+.theme-kid {
+  background: #fff3e0;
+  color: #ff5722;
+  font-size: 18px;
+}
+
+/* Old Age */
+.theme-old {
+  background: #e8f5e9;
+  color: #1b5e20;
+  font-size: 20px;
+}
+
+.theme-old button,
+.theme-old input {
+  font-size: 18px;
+}
+
+/* ===============================
+   📊 CHART CARD – DARK MODE SAFE
+================================ */
+
+.chart-card {
+  background-color: #ffffff !important;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.chart-title {
+  color: #111827 !important;
+  font-weight: 600;
+}
+
+/* Force white chart card in dark mode */
+body.dark .chart-card,
+.dark .chart-card {
+  background-color: #ffffff !important;
+}
+
+body.dark .chart-title,
+.dark .chart-title {
+  color: #111827 !important;
 }

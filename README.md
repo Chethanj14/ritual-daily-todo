@@ -1,70 +1,157 @@
-# Getting Started with Create React App
+🌅 Ritual – Daily Todo
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Ritual – Daily Todo is a full-stack daily task management application designed around time-based rituals: Morning, Afternoon, Evening, and Night.
+It helps users build discipline, track daily progress, and visualize success through statistics and charts.
 
-## Available Scripts
+✨ Features
 
-In the project directory, you can run:
+🕰️ Time-based Rituals
 
-### `npm start`
+🌅 Morning
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+☀️ Afternoon
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+🌆 Evening
 
-### `npm test`
+🌙 Night
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+✅ Add, edit, delete, and complete tasks
 
-### `npm run build`
+✏️ Inline task editing
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+🌙 Dark / Light mode
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+📊 Daily Success Dashboard
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Category-wise completion
 
-### `npm run eject`
+Weekly completed tasks chart
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+🔐 User authentication (Signup / Login)
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+⚡ Real-time updates
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+🛠️ Tech Stack
+Frontend
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+React (Create React App)
 
-## Learn More
+React Router
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Context API
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Chart.js
 
-### Code Splitting
+CSS (Dark-mode safe)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Backend
 
-### Analyzing the Bundle Size
+Python
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Flask
 
-### Making a Progressive Web App
+SQLite
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+REST API
 
-### Advanced Configuration
+📁 Project Structure
+todo-ritual-list/
+│
+├── backend/
+│   ├── app.py
+│   ├── database.py
+│   ├── models.py
+│   ├── routes/
+│   │   ├── auth.py
+│   │   ├── todos.py
+│   └── ritual.db (ignored)
+│
+├── src/
+│   ├── components/
+│   ├── context/
+│   ├── layouts/
+│   ├── pages/
+│   ├── services/
+│   ├── App.js
+│   ├── index.js
+│   └── index.css
+│
+├── .gitignore
+├── package.json
+└── README.md
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+🚀 Getting Started
+1️⃣ Clone the Repository
+git clone https://github.com/YOUR_USERNAME/ritual-daily-todo.git
+cd ritual-daily-todo
 
-### Deployment
+2️⃣ Frontend Setup (React)
+npm install
+npm start
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
 
-### `npm run build` fails to minify
+👉 Runs at: http://localhost:3000
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+3️⃣ Backend Setup (Flask)
+cd backend
+python -m venv venv
+venv\Scripts\activate   # Windows
+# source venv/bin/activate  # macOS/Linux
+
+pip install flask flask-cors
+python app.py
+
+
+👉 API runs at: http://localhost:5000
+
+📊 Dashboard Preview
+
+Category progress bars
+
+Weekly completed tasks chart
+
+Dark mode compatible charts
+
+(Add screenshots here later)
+
+🔮 Future Enhancements
+
+⏰ Reminder notifications
+
+📱 Mobile responsiveness improvements
+
+☁️ Cloud database
+
+📈 Streak tracking
+
+🧠 AI-based productivity insights
+
+🧑‍💻 Author
+
+Chethan
+Information Science Student
+Aspiring Full-Stack Developer & Storyteller
+
+
+📸 Screenshots
+
+## 📸 Screenshots
+
+### 🌅 Sign up page
+![Morning](images/a.png)
+
+### ☀️ Login page
+![Afternoon](images/b.png)
+
+### 🌆 Dark mode
+![Evening](images/c.png)
+
+### 🌙 Weekly chart
+![Night](images/d.png)
+
+### 🔥 Daily Success Dashboard
+![Dashboard](images/e.png)
+
+### 🔐 light mode
+![Login](images/f.png)
+
