@@ -155,3 +155,7 @@ Aspiring Full-Stack Developer & Storyteller
 ### 🔐 light mode
 ![Login](images/f.png)
 
+Future feature plans
+1.in future i want to add ai chatbot for guiding people if they have get trouble during practice 
+2.adding some inbuilt templates to every 4 sedules for reference
+3. etc
