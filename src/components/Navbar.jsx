@@ -8,7 +8,6 @@ export default function Navbar() {
   const { dark, setDark } = useContext(ThemeContext);
   const navigate = useNavigate();
 
-  /* ---------- NavLink style ---------- */
   const navStyle = (isActive) => ({
     padding: "10px 16px",
     borderRadius: "10px",
@@ -18,7 +17,7 @@ export default function Navbar() {
       ? "#4f46e5"
       : dark
       ? "#1f2937"
-      : "#f3f4f6",
+      : "#f5f3ee",
     color: isActive ? "#ffffff" : dark ? "#f9fafb" : "#111827",
     transition: "all 0.25s ease",
     whiteSpace: "nowrap",
@@ -31,30 +30,53 @@ export default function Navbar() {
         alignItems: "center",
         padding: "14px 24px",
         borderBottom: dark ? "1px solid #374151" : "1px solid #e5e7eb",
-        backgroundColor: dark ? "#111827" : "#ffffff",
+        backgroundColor: dark ? "#111827" : "#89efff",
       }}
     >
-      {/* ---------- LEFT : WEBSITE NAME ---------- */}
+      {/* ---------- LOGO ONLY ---------- */}
       <div
         style={{
-          fontSize: "20px",
-          fontWeight: "700",
-          color: dark ? "#ffffff" : "#111827",
-          whiteSpace: "nowrap",
+          padding: "10px 18px",
+          borderRadius: "20px",
+          backgroundColor: dark ? "#1e3a8a" : "#e0f2fe",
+          border: dark ? "1px solid #3b82f6" : "1px solid #93c5fd",
+          boxShadow: dark
+            ? "0 6px 18px rgba(0,0,0,0.45)"
+            : "0 6px 18px rgba(0,0,0,0.08)",
+          display: "flex",
+          flexDirection: "column",
         }}
       >
-        🕉️ Ritual – Daily Todo
+        <div
+          style={{
+            fontSize: "20px",
+            fontWeight: 700,
+            color: dark ? "#dbeafe" : "#2250cd",
+          }}
+        >
+          RITUAL
+        </div>
+
+        <div
+          style={{
+            fontSize: "12px",
+            color: dark ? "#bfdbfe" : "#0853f4",
+            letterSpacing: "0.4px",
+          }}
+        >
+          Daily Todo
+        </div>
       </div>
 
-      {/* ---------- CENTER : NAV BUTTONS ---------- */}
+      {/* ---------- NAV BUTTONS ---------- */}
       <div
         style={{
           display: "flex",
           gap: "14px",
           justifyContent: "center",
-          flex: 1, // ⭐ centers buttons
-          marginLeft: "24px",
-          marginRight: "24px",
+          flex: 1,
+          marginLeft: "32px",
+          marginRight: "32px",
         }}
       >
         <NavLink to="/religious" style={({ isActive }) => navStyle(isActive)}>
@@ -74,13 +96,12 @@ export default function Navbar() {
         </NavLink>
 
         <NavLink to="/dashboard" style={({ isActive }) => navStyle(isActive)}>
-          🏃 Daily Success🔥
+          🏃 Daily Success 🔥
         </NavLink>
       </div>
 
-      {/* ---------- RIGHT : ACTIONS ---------- */}
+      {/* ---------- ACTION BUTTONS ---------- */}
       <div style={{ display: "flex", gap: "12px" }}>
-        {/* 🌙 Dark mode */}
         <button
           onClick={() => setDark(!dark)}
           style={{
@@ -90,12 +111,12 @@ export default function Navbar() {
             backgroundColor: dark ? "#374151" : "#f3f4f6",
             color: dark ? "#ffffff" : "#000000",
             cursor: "pointer",
+            fontWeight: 500,
           }}
         >
-          {dark ? "☀️ Light" : "🌙 Dark"}
+          {dark ? "☀️ Light mode" : "🌙 Dark mode"}
         </button>
 
-        {/* 🚪 Logout */}
         <button
           onClick={() => {
             logout();
@@ -107,7 +128,7 @@ export default function Navbar() {
             border: "1px solid #ef4444",
             backgroundColor: "#fee2e2",
             cursor: "pointer",
-            fontWeight: "500",
+            fontWeight: 500,
           }}
         >
           🚪 Logout

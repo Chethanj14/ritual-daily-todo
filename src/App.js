@@ -13,9 +13,11 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
+        {/* Public routes */}
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
 
+        {/* Protected / Main app */}
         <Route element={<AppLayout />}>
           <Route path="/" element={<Navigate to="/religious" />} />
           <Route path="/religious" element={<Religious />} />

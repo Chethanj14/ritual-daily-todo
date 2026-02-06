@@ -7,11 +7,20 @@ import {
   deleteTodo,
 } from "../services/todosApi";
 
+/* 🔴🟡🟢 Priority colors */
+const priorityColors = {
+  high: "#ef4444",
+  medium: "#f59e0b",
+  low: "#22c55e",
+};
+
 export default function EditableTodo({ category }) {
   const { user } = useContext(AuthContext);
 
   const [tasks, setTasks] = useState([]);
   const [text, setText] = useState("");
+  const [priority, setPriority] = useState("medium");
+  const [dueDate, setDueDate] = useState("");
   const [loading, setLoading] = useState(false);
 
   // ✏️ Edit state
@@ -26,7 +35,7 @@ export default function EditableTodo({ category }) {
       const data = await fetchTodos(user.id);
       setTasks(data);
     } catch (err) {
-      console.error("Failed to load todos", err);
+      console.error("Load todos failed:", err);
     }
   }, [user]);
 
@@ -45,11 +54,16 @@ export default function EditableTodo({ category }) {
         user_id: user.id,
         category,
         text: text.trim(),
+        priority,
+        due_date: dueDate || null,
       });
+
       setText("");
+      setPriority("medium");
+      setDueDate("");
       await loadTodos();
     } catch (err) {
-      console.error("Add failed", err);
+      console.error("Add failed:", err);
     }
     setLoading(false);
   };
@@ -65,7 +79,7 @@ export default function EditableTodo({ category }) {
         )
       );
     } catch (err) {
-      console.error("Toggle failed", err);
+      console.error("Toggle failed:", err);
     }
   };
 
@@ -76,20 +90,16 @@ export default function EditableTodo({ category }) {
     setEditText(todo.text);
   };
 
-  const cancelEdit = () => {
-    setEditingId(null);
-    setEditText("");
-  };
-
   const saveEdit = async (id) => {
     if (!editText.trim()) return;
 
     try {
       await updateTodo(id, { text: editText.trim() });
-      cancelEdit();
+      setEditingId(null);
+      setEditText("");
       await loadTodos();
     } catch (err) {
-      console.error("Edit failed", err);
+      console.error("Edit failed:", err);
     }
   };
 
@@ -100,11 +110,16 @@ export default function EditableTodo({ category }) {
       await deleteTodo(id);
       setTasks((prev) => prev.filter((t) => t.id !== id));
     } catch (err) {
-      console.error("Delete failed", err);
+      console.error("Delete failed:", err);
     }
   };
 
-  /* ---------------- FILTER ---------------- */
+  /* ---------------- HELPERS ---------------- */
+
+  const isOverdue = (todo) => {
+    if (!todo.due_date || todo.is_done) return false;
+    return new Date(todo.due_date) < new Date();
+  };
 
   const categoryTasks = tasks.filter(
     (t) => t.category === category
@@ -115,17 +130,30 @@ export default function EditableTodo({ category }) {
   return (
     <div style={{ marginTop: 30 }}>
       {/* ➕ ADD TASK */}
-      <div style={{ display: "flex", gap: 12 }}>
+      <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
         <input
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder="Add new task..."
           onKeyDown={(e) => e.key === "Enter" && handleAdd()}
-          style={{
-            flex: 1,
-            padding: 14,
-            borderRadius: 10,
-          }}
+          style={{ flex: 1, padding: 14, borderRadius: 10 }}
+        />
+
+        <select
+          value={priority}
+          onChange={(e) => setPriority(e.target.value)}
+          style={{ padding: 12, borderRadius: 10 }}
+        >
+          <option value="low">🟢 Low</option>
+          <option value="medium">🟡 Medium</option>
+          <option value="high">🔴 High</option>
+        </select>
+
+        <input
+          type="date"
+          value={dueDate}
+          onChange={(e) => setDueDate(e.target.value)}
+          style={{ padding: 12, borderRadius: 10 }}
         />
 
         <button
@@ -145,7 +173,7 @@ export default function EditableTodo({ category }) {
         </button>
       </div>
 
-      {/* EMPTY STATE */}
+      {/* EMPTY */}
       {categoryTasks.length === 0 && (
         <p style={{ marginTop: 18, color: "#9ca3af" }}>
           No tasks yet 🌱
@@ -153,62 +181,78 @@ export default function EditableTodo({ category }) {
       )}
 
       {/* 📋 TASK LIST */}
-      {categoryTasks.map((todo) => (
-        <div
-          key={todo.id}
-          className="task-card"
-          style={{
-            marginTop: 14,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            boxShadow: "0 6px 14px rgba(0,0,0,0.08)",
-          }}
-        >
-          <div style={{ display: "flex", gap: 12, flex: 1 }}>
-            <input
-              type="checkbox"
-              checked={todo.is_done}
-              onChange={() => toggleTodo(todo)}
-            />
+      {categoryTasks.map((todo) => {
+        const overdue = isOverdue(todo);
 
-            {/* ✏️ INLINE EDIT */}
-            {editingId === todo.id ? (
+        return (
+          <div
+            key={todo.id}
+            className="task-card"
+            style={{
+              marginTop: 14,
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              borderLeft: `6px solid ${
+                priorityColors[todo.priority || "medium"]
+              }`,
+              boxShadow: "0 6px 14px rgba(0,0,0,0.08)",
+            }}
+          >
+            <div style={{ display: "flex", gap: 12, flex: 1 }}>
               <input
-                value={editText}
-                autoFocus
-                onChange={(e) => setEditText(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") saveEdit(todo.id);
-                  if (e.key === "Escape") cancelEdit();
-                }}
-                style={{
-                  flex: 1,
-                  padding: "6px 8px",
-                  borderRadius: 6,
-                }}
+                type="checkbox"
+                checked={todo.is_done}
+                onChange={() => toggleTodo(todo)}
               />
-            ) : (
-              <span
-                className={`task-text ${
-                  todo.is_done ? "completed" : ""
-                }`}
-                onClick={() => startEdit(todo)}
-                style={{ cursor: "pointer" }}
-              >
-                {todo.text}
-              </span>
-            )}
-          </div>
 
-          <div style={{ display: "flex", gap: 10 }}>
-            {editingId === todo.id && (
-              <button onClick={() => saveEdit(todo.id)}>💾</button>
-            )}
-            <button onClick={() => removeTodo(todo.id)}>❌</button>
+              {editingId === todo.id ? (
+                <input
+                  value={editText}
+                  autoFocus
+                  onChange={(e) => setEditText(e.target.value)}
+                  onKeyDown={(e) =>
+                    e.key === "Enter" && saveEdit(todo.id)
+                  }
+                  style={{ flex: 1 }}
+                />
+              ) : (
+                <div>
+                  <span
+                    className={`task-text ${
+                      todo.is_done ? "completed" : ""
+                    }`}
+                    onClick={() => startEdit(todo)}
+                    style={{ cursor: "pointer" }}
+                  >
+                    {todo.text}
+                  </span>
+
+                  {todo.due_date && (
+                    <div
+                      style={{
+                        fontSize: 12,
+                        marginTop: 4,
+                        color: overdue ? "#dc2626" : "#6b7280",
+                      }}
+                    >
+                      📅 {todo.due_date}
+                      {overdue && " ⚠️ Overdue"}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            <div style={{ display: "flex", gap: 10 }}>
+              {editingId === todo.id && (
+                <button onClick={() => saveEdit(todo.id)}>💾</button>
+              )}
+              <button onClick={() => removeTodo(todo.id)}>❌</button>
+            </div>
           </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }

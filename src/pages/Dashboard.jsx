@@ -1,4 +1,4 @@
-import { useEffect, useState, useContext } from "react";
+import { useContext, useEffect, useState } from "react";
 import { AuthContext } from "../context/AuthContext";
 import { ThemeContext } from "../context/ThemeContext";
 import { fetchCategoryStats, fetchWeeklyStats } from "../services/todosApi";
@@ -16,6 +16,7 @@ import { Bar } from "react-chartjs-2";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip, Legend);
 
+/* ================= CATEGORY DEFINITIONS ================= */
 const categories = [
   { key: "religious", label: "🌅 Morning" },
   { key: "student", label: "☀️ Afternoon" },
@@ -23,6 +24,50 @@ const categories = [
   { key: "old-age", label: "🌙 Night" },
 ];
 
+/* ================= GPT-STYLE SUMMARY ================= */
+function generateNaturalSummary(stats) {
+  if (!stats) return "";
+
+  const labels = {
+    religious: "Morning",
+    student: "Afternoon",
+    "working-age": "Evening",
+    "old-age": "Night",
+  };
+
+  let totalCompleted = 0;
+  let totalTasks = 0;
+  let bestKey = null;
+  let maxCompleted = -1;
+
+  Object.entries(stats).forEach(([key, value]) => {
+    totalCompleted += value.completed;
+    totalTasks += value.total;
+
+    if (value.completed > maxCompleted) {
+      maxCompleted = value.completed;
+      bestKey = key;
+    }
+  });
+
+  if (totalCompleted === 0) {
+    return "You haven’t completed any tasks yet today. Start with one small task — momentum builds success 💪";
+  }
+
+  const percent = Math.round((totalCompleted / totalTasks) * 100);
+
+  if (percent >= 80) {
+    return `Excellent work today! You were most productive in the ${labels[bestKey]}. Keep this powerful rhythm going 🚀`;
+  }
+
+  if (percent >= 50) {
+    return `Nice progress today. Your strongest focus was during the ${labels[bestKey]}. A little extra push later can make it even better 🌱`;
+  }
+
+  return `You made a start today, mainly in the ${labels[bestKey]}. Consistency beats perfection — tomorrow is another chance ✨`;
+}
+
+/* ================= DASHBOARD ================= */
 export default function Dashboard() {
   const { user } = useContext(AuthContext);
   const { dark } = useContext(ThemeContext);
@@ -38,7 +83,7 @@ export default function Dashboard() {
 
   if (!stats) {
     return (
-      <PageLayout title="🔥🏃 Daily Success">
+      <PageLayout title="🔥🏃 Daily Success" showDailyGoal>
         <p>Loading...</p>
       </PageLayout>
     );
@@ -47,15 +92,37 @@ export default function Dashboard() {
   const labels = weekly ? Object.keys(weekly) : [];
   const values = weekly ? Object.values(weekly) : [];
 
+  const aiSummary = generateNaturalSummary(stats);
+
   return (
-    <PageLayout title="🔥🏃 Daily Success">
+    <PageLayout title="🔥🏃 Daily Success" showDailyGoal>
+      {/* 🤖 AI SUMMARY CARD */}
+      <div
+        style={{
+          marginBottom: "32px",
+          padding: "20px 24px",
+          borderRadius: "18px",
+          textAlign: "center",
+          fontSize: "15px",
+          fontWeight: 500,
+          lineHeight: 1.6,
+          background: dark
+            ? "linear-gradient(135deg, #020617, #111827)"
+            : "linear-gradient(135deg, #ecfeff, #f0f9ff)",
+          border: dark ? "1px solid #1f2937" : "1px solid #bae6fd",
+          color: dark ? "#e5e7eb" : "#0f172a",
+          boxShadow: "0 12px 28px rgba(0,0,0,0.08)",
+        }}
+      >
+        🤖 <b>AI Insight:</b> {aiSummary}
+      </div>
+
       {/* ================= CATEGORY CARDS ================= */}
       <div
         style={{
           display: "grid",
           gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
           gap: "24px",
-          marginTop: "24px",
         }}
       >
         {categories.map((cat) => {
@@ -127,7 +194,7 @@ export default function Dashboard() {
                 plugins: {
                   legend: {
                     labels: {
-                      color: "#111827", // ✅ legend always visible
+                      color: "#111827",
                     },
                   },
                 },
